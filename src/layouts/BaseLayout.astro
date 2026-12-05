@@ -1,0 +1,26 @@
+---
+import { buildPageTitle } from '../lib/pageTitle';
+
+interface Props {
+  /** Page-specific title. Omitted or blank titles use the site name alone. */
+  title?: string;
+  /** Document description. Defaults to the home-page placeholder line. */
+  description?: string;
+}
+
+const { title, description = 'Lunakyte, coming soon' } = Astro.props;
+const pageTitle = buildPageTitle(title);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
