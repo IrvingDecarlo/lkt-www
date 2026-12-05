@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import moonUrl from '../assets/moon.svg?url';
+import logoUrl from '../assets/lunakyte-logo-icon-white.svg?url';
 import irving from '../assets/team/Irving.png';
 import wren from '../assets/team/Wren.png';
 import lumi from '../assets/team/Lumi.png';
@@ -146,7 +147,7 @@ const portraits: Record<PortraitName, ImageMetadata> = {
   <footer class="site-footer">
     <div class="wrap">
       <p class="footer-credit">
-        <img class="footer-mark" src={moonUrl} alt="" width="28" height="28" loading="lazy" decoding="async" />
+        <img class="footer-mark" src={logoUrl} alt="" width="28" height="28" loading="lazy" decoding="async" />
         {FOOTER_CREDIT}
       </p>
       <p class="footer-meta">

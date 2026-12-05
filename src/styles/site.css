@@ -109,7 +109,14 @@
 .mission {
   position: relative;
   z-index: 1;
-  margin-top: calc(-1 * var(--intro-travel));
+  /*
+   * Pull the mission up under the sticky intro by the travel distance.
+   * The variable is set on :root (an ancestor of both this section and
+   * the stage). Setting it only on the stage left this margin at 0 and
+   * a blank viewport after the fade. Subtraction stays valid when the
+   * value is max(100vh, 620px); multiplying that length does not.
+   */
+  margin-top: calc(0px - var(--intro-travel));
   background: var(--gradient-mission);
 }
 
@@ -271,9 +278,6 @@
   width: 28px;
   height: 28px;
   flex: none;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
 }
 
 .site-footer a {
@@ -348,8 +352,11 @@
  */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .intro-stage {
+    :root {
       --intro-travel: var(--intro-span);
+    }
+
+    .intro-stage {
       view-timeline: --intro block;
     }
 
@@ -374,7 +381,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.intro-enhanced .intro-stage {
+  html.intro-enhanced {
     --intro-travel: var(--intro-span);
   }
 }
