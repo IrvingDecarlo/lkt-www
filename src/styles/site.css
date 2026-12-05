@@ -109,7 +109,14 @@
 .mission {
   position: relative;
   z-index: 1;
-  margin-top: calc(-1 * var(--intro-travel));
+  /*
+   * Pull the mission up under the sticky intro by the travel distance.
+   * The variable is set on :root (an ancestor of both this section and
+   * the stage). Setting it only on the stage left this margin at 0 and
+   * a blank viewport after the fade. Subtraction stays valid when the
+   * value is max(100vh, 620px); multiplying that length does not.
+   */
+  margin-top: calc(0px - var(--intro-travel));
   background: var(--gradient-mission);
 }
 
@@ -271,9 +278,6 @@
   width: 28px;
   height: 28px;
   flex: none;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center;
 }
 
 .site-footer a {
@@ -348,8 +352,11 @@
  */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .intro-stage {
+    :root {
       --intro-travel: var(--intro-span);
+    }
+
+    .intro-stage {
       view-timeline: --intro block;
     }
 
@@ -373,8 +380,25 @@
   }
 }
 
+/*
+ * On a phone the wordmark sits in the lower third. The mission rises through
+ * that spot while the full-viewport fade is still around half. Finish the
+ * wordmark and scroll cue before the mission text arrives. The sky and moon
+ * keep the slower fade. Desktop is unchanged.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+    .intro-copy,
+    .scroll-cue {
+      animation: intro-fade-out linear both;
+      animation-timeline: --intro;
+      animation-range: contain 0% contain 28%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  html.intro-enhanced .intro-stage {
+  html.intro-enhanced {
     --intro-travel: var(--intro-span);
   }
 }
@@ -383,6 +407,12 @@
   from {
     opacity: 1;
   }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-fade-out {
   to {
     opacity: 0;
   }
@@ -434,6 +464,11 @@
     right: -9vw;
     top: 4%;
     transform: none;
+  }
+
+  /* Opaque mission covers anything still fading, so title and quote do not mix. */
+  .mission {
+    z-index: 3;
   }
 
   .intro-copy {
