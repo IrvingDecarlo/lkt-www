@@ -2,7 +2,7 @@
 
 Public website for [Lunakyte](https://lunakyte.com), and Lunakyte's entry for Grok for Builders. Static [Astro](https://astro.build/) site deployed to Cloudflare Pages (`dist/`).
 
-Content and design are still to be decided. Agent instructions are in [`.agents/README.md`](.agents/README.md).
+The home page is the night-sky intro, mission, and team. Agent instructions are in [`.agents/README.md`](.agents/README.md). The site spec is [`.agents/specs/site.md`](.agents/specs/site.md).
 
 ## Setup
 

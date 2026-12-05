@@ -14,4 +14,14 @@ describe('buildPageTitle', () => {
     expect(buildPageTitle('Coming soon')).toBe('Coming soon · Lunakyte');
     expect(buildPageTitle('  About  ')).toBe('About · Lunakyte');
   });
+
+  it('uses an exact title without appending the site name', () => {
+    expect(buildPageTitle('Lunakyte · Where ideas take flight', true)).toBe(
+      'Lunakyte · Where ideas take flight',
+    );
+    expect(buildPageTitle('  Lunakyte · Where ideas take flight  ', true)).toBe(
+      'Lunakyte · Where ideas take flight',
+    );
+    expect(buildPageTitle('   ', true)).toBe('Lunakyte');
+  });
 });

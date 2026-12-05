@@ -49,6 +49,13 @@ describe('public/_headers', () => {
     expect(policy).not.toContain('unsafe-eval');
   });
 
+  it('keeps Astro from inlining styles or small scripts into the HTML', () => {
+    const config = readFileSync(resolve(root, 'astro.config.mjs'), 'utf8');
+    expect(config).toContain("inlineStylesheets: 'never'");
+    expect(config).toMatch(/assetsInlineLimit:\s*0/);
+    expect(config).toContain("cssTarget: 'chrome111'");
+  });
+
   it('caches hashed Astro assets for a year and marks them immutable', () => {
     expect(headers).toMatch(
       /\/_astro\/\*\s+Cache-Control: public, max-age=31536000, immutable/,
