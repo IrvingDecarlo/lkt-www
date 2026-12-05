@@ -15,3 +15,5 @@ The intro is a sticky first viewport inside a stage that is twice that tall. The
 Set `--intro-travel` on `:root` when motion is allowed, and pull the mission with `margin-top: calc(0px - var(--intro-travel))`. Reduced motion leaves the travel at `0px`, so that mode keeps a normal flow and the 300ms opacity cross-fade.
 
 The footer mark is `lunakyte-logo-icon-white.svg`, loaded as an image with empty alt text. The source file's `<style>` block was replaced with `fill="#ffffff"` on the path, so painting the mark does not depend on an internal stylesheet.
+
+On a phone the wordmark is anchored in the lower third, so the rising mission ran through it while the intro was still about half visible. Below 760px the wordmark and scroll cue finish fading at 28% of the intro travel, and the mission paints above the intro. The sky and moon keep the full fade. Desktop stacking and timing are unchanged. Reduced motion does not get this fade.

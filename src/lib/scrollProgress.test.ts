@@ -45,6 +45,8 @@ describe('intro motion stays on transform and opacity', () => {
     expect(css).toContain('margin-top: calc(0px - var(--intro-travel))');
     expect(css).not.toContain('calc(-1 * var(--intro-travel))');
     expect(css).toContain('animation-timeline: --intro');
+    expect(css).toContain('animation-range: contain 0% contain 28%');
+    expect(script).toContain('const NARROW_COPY_FADE = 0.28');
     expect(script).toContain('translateY(-30%)');
     expect(script).toContain('translateY(-8%)');
     expect(script).not.toContain('.style');
