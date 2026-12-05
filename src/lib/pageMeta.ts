@@ -1,13 +1,14 @@
+import { HOME_DESCRIPTION, OG_IMAGE_PATH } from './siteCopy';
 import { buildPageTitle } from './pageTitle';
 
 /** Canonical origin. Must match `site` in `astro.config.mjs`. */
 export const SITE_ORIGIN = 'https://lunakyte.com';
 
-/** Placeholder description until real copy exists. */
-export const DEFAULT_DESCRIPTION = 'Lunakyte, coming soon';
+/** Default description. The home page copy, used when a page omits one. */
+export const DEFAULT_DESCRIPTION = HOME_DESCRIPTION;
 
-/** Site-rooted path of the placeholder 1200×630 social image. */
-export const DEFAULT_OG_IMAGE_PATH = '/og-placeholder.png';
+/** Site-rooted path of the 1200×630 social image. */
+export const DEFAULT_OG_IMAGE_PATH = OG_IMAGE_PATH;
 
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
@@ -18,13 +19,18 @@ export const TWITTER_CARD = 'summary_large_image';
 export interface PageMetaInput {
   /** Page title. Blank values use the site name alone. */
   title?: string | null;
-  /** Meta description. Blank values use the placeholder description. */
+  /**
+   * When true, `title` is the full document title and is not suffixed
+   * with the site name.
+   */
+  exactTitle?: boolean;
+  /** Meta description. Blank values use the site description. */
   description?: string | null;
   /** Site origin, or an Astro `site` URL. Defaults to https://lunakyte.com. */
   site?: string | URL | null;
   /** Path, or an absolute URL on the same origin. Defaults to `/`. */
   pathname?: string | null;
-  /** Social image path or absolute http(s) URL. Defaults to the placeholder. */
+  /** Social image path or absolute http(s) URL. Defaults to the 1200×630 image. */
   image?: string | null;
   /** Alt text for the social image. Defaults to the document title. */
   imageAlt?: string | null;
@@ -41,10 +47,10 @@ export interface HeadTag {
 /**
  * Builds the document title, description, canonical URL, Open Graph tags,
  * and Twitter card for one page. Callers pass page props; omitted values
- * fall back to the site placeholders.
+ * fall back to the site description and social image.
  */
 export function buildHeadTags(input: PageMetaInput = {}): HeadTag[] {
-  const title = buildPageTitle(input.title);
+  const title = buildPageTitle(input.title, input.exactTitle === true);
   const description = cleanText(input.description, DEFAULT_DESCRIPTION);
   const origin = siteOrigin(input.site);
   const url = canonicalUrl(origin, input.pathname);

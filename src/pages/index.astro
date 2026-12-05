@@ -1,9 +1,162 @@
 ---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import moonUrl from '../assets/moon.svg?url';
+import irving from '../assets/team/Irving.png';
+import wren from '../assets/team/Wren.png';
+import lumi from '../assets/team/Lumi.png';
+import scout from '../assets/team/Scout.png';
+import kit from '../assets/team/Kit.png';
+import ridge from '../assets/team/Ridge.png';
+import iris from '../assets/team/Iris.png';
+import skye from '../assets/team/Skye.png';
+import {
+  FOOTER_COPYRIGHT,
+  FOOTER_CREDIT,
+  FOOTER_X_LABEL,
+  FOOTER_X_URL,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  MISSION_BODY,
+  MISSION_EYEBROW,
+  MISSION_HEADING,
+  MISSION_QUOTE,
+  OG_IMAGE_ALT,
+  OG_IMAGE_PATH,
+  TAGLINE,
+  TEAM_BODY,
+  TEAM_EYEBROW,
+  TEAM_HEADING,
+  WORDMARK,
+  WORK_HEADING,
+  principles,
+} from '../lib/siteCopy';
+import { labelFor, team, type PortraitName } from '../lib/team';
+
+const portraits: Record<PortraitName, ImageMetadata> = {
+  Irving: irving,
+  Wren: wren,
+  Lumi: lumi,
+  Scout: scout,
+  Kit: kit,
+  Ridge: ridge,
+  Iris: iris,
+  Skye: skye,
+};
 ---
 
-<BaseLayout>
-  <main>
-    <h1>Lunakyte, coming soon</h1>
+<BaseLayout
+  title={HOME_TITLE}
+  exactTitle
+  description={HOME_DESCRIPTION}
+  image={OG_IMAGE_PATH}
+  imageAlt={OG_IMAGE_ALT}
+>
+  <link slot="head" rel="preload" href={moonUrl} as="image" fetchpriority="high" />
+  <main id="content" tabindex="-1">
+    <div class="intro-stage" data-intro-stage>
+      <section class="intro" data-intro aria-labelledby="site-wordmark">
+        <div class="intro-sky" aria-hidden="true">
+          <div class="stars"></div>
+          <div class="moon-slot">
+            <img
+              class="moon"
+              data-moon
+              src={moonUrl}
+              alt=""
+              width="600"
+              height="600"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+        <div class="intro-copy">
+          <div class="intro-motion" data-intro-copy>
+            <h1 id="site-wordmark" class="wordmark" aria-label="Lunakyte">{WORDMARK}</h1>
+            <p class="tagline">{TAGLINE}</p>
+          </div>
+        </div>
+        <p class="scroll-cue" aria-hidden="true">Scroll</p>
+      </section>
+    </div>
+
+    <section class="panel mission" aria-labelledby="mission-heading">
+      <div class="wrap">
+        <div data-reveal>
+          <p class="eyebrow">{MISSION_EYEBROW}</p>
+          <h2 id="mission-heading">{MISSION_HEADING}</h2>
+          <blockquote class="quote">
+            <p>“{MISSION_QUOTE}”</p>
+          </blockquote>
+          <p class="lead">{MISSION_BODY}</p>
+        </div>
+
+        <h2 class="work-heading" data-reveal>{WORK_HEADING}</h2>
+        <div class="principles">
+          {
+            principles.map((principle) => (
+              <article class="card" data-reveal>
+                <h3>{principle.title}</h3>
+                <p>{principle.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="panel team-section" aria-labelledby="team-heading">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="wrap">
+        <div data-reveal>
+          <p class="eyebrow">{TEAM_EYEBROW}</p>
+          <h2 id="team-heading">{TEAM_HEADING}</h2>
+          <p class="lead">{TEAM_BODY}</p>
+        </div>
+        <div class="team-grid">
+          {
+            team.map((member) => (
+              <article class="member" data-reveal>
+                <Picture
+                  src={portraits[member.portrait]}
+                  alt={member.alt}
+                  width={96}
+                  height={96}
+                  densities={[1, 2]}
+                  sizes="(max-width: 760px) 72px, 96px"
+                  formats={['avif', 'webp']}
+                  fallbackFormat="png"
+                  class="member-portrait"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <h3>{member.name}</h3>
+                <p class="role">{member.role}</p>
+                <p class:list={['pill', { 'pill-human': member.kind === 'human' }]}>{labelFor(member)}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-credit">
+        <img class="footer-mark" src={moonUrl} alt="" width="28" height="28" loading="lazy" decoding="async" />
+        {FOOTER_CREDIT}
+      </p>
+      <p class="footer-meta">
+        {FOOTER_COPYRIGHT} · X: <a href={FOOTER_X_URL}>{FOOTER_X_LABEL}</a>
+      </p>
+    </div>
+  </footer>
+  <script>
+    import { initMotion } from '../scripts/motion';
+
+    initMotion();
+  </script>
 </BaseLayout>

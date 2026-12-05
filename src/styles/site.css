@@ -1,0 +1,485 @@
+/*
+ * Home page and the 404. Layout follows the mockup: a pinned night-sky
+ * intro, then mission and team. Motion is transform and opacity only.
+ */
+
+.stars {
+  background-image: url("../assets/stars.svg");
+  background-size: 1000px 1000px;
+  background-repeat: repeat;
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.intro-stage {
+  height: calc(var(--intro-span) + var(--intro-travel));
+}
+
+.intro {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: var(--intro-span);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.intro-sky {
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-intro);
+}
+
+.intro-sky .stars {
+  position: absolute;
+  inset: 0;
+}
+
+.moon-slot {
+  position: absolute;
+  width: min(54vw, 720px);
+  right: -7vw;
+  top: 50%;
+  transform: translateY(-46%);
+}
+
+.moon {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.intro-copy {
+  position: absolute;
+  left: 7vw;
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%);
+  pointer-events: auto;
+  text-align: center;
+}
+
+.wordmark {
+  margin-right: -0.2em;
+  font-size: clamp(56px, 8vw, 112px);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: 0.2em;
+  line-height: 1;
+}
+
+.tagline {
+  margin-top: 22px;
+  color: var(--text-muted);
+  font-size: clamp(17px, 2vw, 26px);
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+}
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 1;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  opacity: 0.7;
+  text-align: center;
+}
+
+.scroll-cue::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 36px;
+  margin: 10px auto 0;
+  background: linear-gradient(var(--text-muted), transparent);
+}
+
+.panel {
+  padding: var(--section-space) 0;
+}
+
+.mission {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--intro-travel));
+  background: var(--gradient-mission);
+}
+
+.eyebrow {
+  margin-bottom: 16px;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--halo);
+}
+
+.panel h2 {
+  margin-bottom: 28px;
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1.1;
+}
+
+.panel h2.work-heading {
+  margin-top: 96px;
+}
+
+.quote {
+  max-width: 900px;
+  margin-bottom: 28px;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.3;
+}
+
+.lead {
+  max-width: 640px;
+  color: var(--text-muted);
+}
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--grid-gap);
+  margin-top: 8px;
+}
+
+.card {
+  padding: 32px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 30px;
+  font-weight: var(--font-heading-weight-strong);
+  line-height: 1.15;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.team-section {
+  position: relative;
+  background: var(--night-900);
+  overflow: hidden;
+}
+
+.team-section .stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.team-section .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--grid-gap);
+  margin-top: 40px;
+}
+
+.member {
+  margin: 0;
+  padding: 28px 16px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.member-portrait {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: drop-shadow(0 0 18px rgba(143, 134, 255, 0.35));
+}
+
+.member h3 {
+  margin-top: 14px;
+  font-size: 26px;
+  font-weight: var(--font-heading-weight-strong);
+  line-height: 1.15;
+}
+
+.member .role {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.pill {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border: 1px solid rgba(143, 134, 255, 0.5);
+  border-radius: 99px;
+  color: var(--halo);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.pill-human {
+  color: var(--moon);
+  border-color: rgba(244, 242, 255, 0.4);
+}
+
+.site-footer {
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+  background: var(--night-900);
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.site-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.footer-credit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-mark {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 0.15em;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.not-found {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  min-height: 100vh;
+  padding: 6rem 1.5rem;
+  overflow: hidden;
+  text-align: center;
+  background: var(--gradient-intro);
+}
+
+.not-found .stars {
+  position: absolute;
+  inset: 0;
+}
+
+.not-found-moon {
+  position: relative;
+  width: min(46vw, 220px);
+  height: auto;
+}
+
+.not-found h1 {
+  position: relative;
+  max-width: 16ch;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.15;
+}
+
+.button-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.button-link:hover {
+  border-color: rgba(143, 134, 255, 0.5);
+}
+
+/*
+ * Intro scroll: while the first viewport passes, the pinned intro fades
+ * and the wordmark slides up. The moon translates less, so it lags.
+ * The mission is pulled up under the fading intro.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .intro-stage {
+      --intro-travel: var(--intro-span);
+      view-timeline: --intro block;
+    }
+
+    .intro {
+      animation: intro-fade linear both;
+      animation-timeline: --intro;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .intro-motion {
+      animation: intro-slide linear both;
+      animation-timeline: --intro;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .moon {
+      animation: moon-drift linear both;
+      animation-timeline: --intro;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.intro-enhanced .intro-stage {
+    --intro-travel: var(--intro-span);
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-slide {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-30%);
+  }
+}
+
+@keyframes moon-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-8%);
+  }
+}
+
+/*
+ * Sections rise 16px as they enter. Hidden only when scripting can add
+ * .is-in; otherwise the copy stays visible. Reduced motion skips this.
+ */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-reveal]:not(.is-in) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 600ms ease-out, transform 600ms ease-out;
+  }
+}
+
+@media (max-width: 760px) {
+  :root {
+    --section-space: 80px;
+    --grid-gap: 14px;
+  }
+
+  .moon-slot {
+    width: 118vw;
+    right: -9vw;
+    top: 4%;
+    transform: none;
+  }
+
+  .intro-copy {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 22%;
+    transform: none;
+    padding: 0 var(--gutter);
+  }
+
+  .wordmark {
+    font-size: 44px;
+  }
+
+  .panel h2.work-heading {
+    margin-top: 64px;
+  }
+
+  .principles {
+    grid-template-columns: 1fr;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .member {
+    padding: 22px 10px;
+  }
+
+  .member-portrait {
+    width: 72px;
+    height: 72px;
+  }
+
+  .member h3 {
+    font-size: 22px;
+  }
+
+  .site-footer .wrap {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-credit {
+    flex-direction: column;
+  }
+}

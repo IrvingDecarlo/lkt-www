@@ -12,6 +12,14 @@ const faces = [
   },
   {
     family: 'Cormorant Garamond',
+    file: 'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2',
+  },
+  {
+    family: 'Cormorant Garamond',
+    file: 'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2',
+  },
+  {
+    family: 'Cormorant Garamond',
     file: 'node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2',
   },
 ];
@@ -23,6 +31,8 @@ describe('self-hosted fonts', () => {
     expect(globalCss.match(/font-display:\s*swap/g)).toHaveLength(faces.length);
     expect(globalCss).not.toMatch(/fonts\.googleapis\.com|fonts\.gstatic\.com|use\.typekit\.net/i);
     expect(globalCss).not.toMatch(/\.woff["')]/);
+    expect(globalCss).toContain('font-style: italic');
+    expect(globalCss).toContain('font-weight: 500');
 
     for (const face of faces) {
       expect(globalCss).toContain(`font-family: "${face.family}"`);

@@ -28,7 +28,9 @@ describe('buildHeadTags', () => {
 
     expect(tags.find((tag) => tag.kind === 'title')?.text).toBe(SITE_NAME);
     expect(content(tags, 'name', 'description')).toBe(DEFAULT_DESCRIPTION);
-    expect(content(tags, 'name', 'description')).toBe('Lunakyte, coming soon');
+    expect(content(tags, 'name', 'description')).toBe(
+      'Lunakyte is an independent studio working with AI openly to build software and games people genuinely enjoy and trust.',
+    );
 
     const canonical = tags.find((tag) => tag.kind === 'link');
     expect(canonical?.attributes).toEqual({
@@ -37,7 +39,7 @@ describe('buildHeadTags', () => {
     });
 
     expect(content(tags, 'property', 'og:title')).toBe('Lunakyte');
-    expect(content(tags, 'property', 'og:description')).toBe('Lunakyte, coming soon');
+    expect(content(tags, 'property', 'og:description')).toBe(DEFAULT_DESCRIPTION);
     expect(content(tags, 'property', 'og:type')).toBe('website');
     expect(content(tags, 'property', 'og:url')).toBe(`${SITE_ORIGIN}/`);
     expect(content(tags, 'property', 'og:image')).toBe(`${SITE_ORIGIN}${DEFAULT_OG_IMAGE_PATH}`);
@@ -50,8 +52,8 @@ describe('buildHeadTags', () => {
     expect(content(tags, 'name', 'twitter:card')).toBe(TWITTER_CARD);
     expect(content(tags, 'name', 'twitter:card')).toBe('summary_large_image');
     expect(content(tags, 'name', 'twitter:title')).toBe('Lunakyte');
-    expect(content(tags, 'name', 'twitter:description')).toBe('Lunakyte, coming soon');
-    expect(content(tags, 'name', 'twitter:image')).toBe(`${SITE_ORIGIN}/og-placeholder.png`);
+    expect(content(tags, 'name', 'twitter:description')).toBe(DEFAULT_DESCRIPTION);
+    expect(content(tags, 'name', 'twitter:image')).toBe(`${SITE_ORIGIN}/lunakyte-og-1200x630.png`);
     expect(content(tags, 'name', 'twitter:image:alt')).toBe('Lunakyte');
   });
 
@@ -63,7 +65,7 @@ describe('buildHeadTags', () => {
     });
 
     expect(tags.find((tag) => tag.kind === 'title')?.text).toBe('Lunakyte');
-    expect(content(tags, 'name', 'description')).toBe('Lunakyte, coming soon');
+    expect(content(tags, 'name', 'description')).toBe(DEFAULT_DESCRIPTION);
     expect(content(tags, 'property', 'og:image:alt')).toBe('Lunakyte');
   });
 
@@ -120,11 +122,22 @@ describe('buildHeadTags', () => {
     }
   });
 
+  it('keeps an exact document title instead of suffixing the site name', () => {
+    const tags = buildHeadTags({
+      title: 'Lunakyte · Where ideas take flight',
+      exactTitle: true,
+    });
+
+    expect(tags.find((tag) => tag.kind === 'title')?.text).toBe('Lunakyte · Where ideas take flight');
+    expect(content(tags, 'property', 'og:title')).toBe('Lunakyte · Where ideas take flight');
+    expect(content(tags, 'name', 'twitter:title')).toBe('Lunakyte · Where ideas take flight');
+  });
+
   it('resolves a site-relative image and accepts an absolute https image', () => {
-    const relative = buildHeadTags({ image: 'og-placeholder.png' });
+    const relative = buildHeadTags({ image: 'lunakyte-og-1200x630.png' });
     const absolute = buildHeadTags({ image: 'https://cdn.example/social.jpg#x' });
 
-    expect(content(relative, 'property', 'og:image')).toBe(`${SITE_ORIGIN}/og-placeholder.png`);
+    expect(content(relative, 'property', 'og:image')).toBe(`${SITE_ORIGIN}/lunakyte-og-1200x630.png`);
     expect(content(absolute, 'property', 'og:image')).toBe('https://cdn.example/social.jpg');
     expect(content(absolute, 'name', 'twitter:image')).toBe('https://cdn.example/social.jpg');
   });
@@ -140,7 +153,7 @@ describe('buildHeadTags', () => {
 
   it('falls back when the image URL is not http(s)', () => {
     const tags = buildHeadTags({ image: 'javascript:alert(1)' });
-    expect(content(tags, 'property', 'og:image')).toBe(`${SITE_ORIGIN}/og-placeholder.png`);
+    expect(content(tags, 'property', 'og:image')).toBe(`${SITE_ORIGIN}${DEFAULT_OG_IMAGE_PATH}`);
   });
 
   it('matches the site origin configured for Astro', () => {

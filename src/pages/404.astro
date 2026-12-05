@@ -1,10 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import moonUrl from '../assets/moon.svg?url';
+import {
+  NOT_FOUND_DESCRIPTION,
+  NOT_FOUND_HEADING,
+  NOT_FOUND_LINK,
+  NOT_FOUND_TITLE,
+  OG_IMAGE_ALT,
+} from '../lib/siteCopy';
 ---
 
-<BaseLayout title="Page not found" description="Lost in the night sky. This page doesn't exist.">
-  <main>
-    <h1>Lost in the night sky. This page doesn't exist.</h1>
-    <a class="button-link" href="/">Back home</a>
+<BaseLayout title={NOT_FOUND_TITLE} description={NOT_FOUND_DESCRIPTION} imageAlt={OG_IMAGE_ALT}>
+  <main id="content" class="not-found" tabindex="-1">
+    <div class="stars" aria-hidden="true"></div>
+    <img class="not-found-moon" src={moonUrl} alt="" width="600" height="600" decoding="async" />
+    <h1>{NOT_FOUND_HEADING}</h1>
+    <a class="button-link" href="/">{NOT_FOUND_LINK}</a>
   </main>
 </BaseLayout>
