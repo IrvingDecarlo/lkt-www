@@ -1,0 +1,26 @@
+/*
+ * Design tokens for lunakyte.com.
+ *
+ * This is the only file to edit when the designer delivers final values.
+ * Font files and @font-face rules live in global.css; the family names
+ * below must match those faces.
+ */
+
+:root {
+  --color-night-sky-start: #05031a;
+  --color-night-sky-end: #0e0848;
+  --color-indigo: #1c0e9e;
+  --color-text: #ffffff;
+
+  --gradient-night-sky: linear-gradient(
+    180deg,
+    var(--color-night-sky-start) 0%,
+    var(--color-night-sky-end) 100%
+  );
+
+  --font-heading: "Cormorant Garamond", "Palatino Linotype", Palatino, "Times New Roman", serif;
+  --font-body: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --font-heading-weight: 600;
+  --font-body-weight: 400;
+}

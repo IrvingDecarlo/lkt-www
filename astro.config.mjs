@@ -6,4 +6,10 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://lunakyte.com',
   output: 'static',
+  build: {
+    // `auto` inlines small stylesheets. An inline `<style>` would need
+    // style-src 'unsafe-inline' in public/_headers. External /_astro CSS
+    // stays on style-src 'self' and picks up the immutable cache rule.
+    inlineStylesheets: 'never',
+  },
 });
