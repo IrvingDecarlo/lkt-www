@@ -21,6 +21,8 @@ describe('starter design groundwork', () => {
     expect(globalCss).toContain('@media (prefers-reduced-motion: reduce)');
     expect(globalCss).toContain('scroll-behavior: auto !important');
     expect(globalCss).toContain('animation-duration: 0.01ms !important');
+    expect(globalCss).toContain('animation-delay: 0s !important');
     expect(globalCss).toContain('transition-duration: 0.01ms !important');
+    expect(globalCss).toContain('transition-delay: 0s !important');
   });
 });

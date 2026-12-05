@@ -112,6 +112,11 @@ function canonicalUrl(origin: string, pathname?: string | null): string {
   url.username = '';
   url.password = '';
   url.hash = '';
+  // Astro's pathname for src/pages/404.astro is `/404/`, and `/404/` redirects
+  // to `/404`. Keep the trailing slash only on the site root.
+  if (url.pathname.length > 1) {
+    url.pathname = url.pathname.replace(/\/+$/, '');
+  }
   return url.href;
 }
 
@@ -126,6 +131,8 @@ function socialImageUrl(origin: string, image?: string | null): string {
     if (url.protocol !== 'https:' && url.protocol !== 'http:') {
       return fallback;
     }
+    url.username = '';
+    url.password = '';
     url.hash = '';
     return url.href;
   } catch {

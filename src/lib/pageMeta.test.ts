@@ -88,6 +88,13 @@ describe('buildHeadTags', () => {
     expect(content(tags, 'name', 'twitter:image:alt')).toBe('Night sky placeholder');
   });
 
+  it('canonicalizes the trailing-slash 404 path the build passes', () => {
+    const tags = buildHeadTags({ pathname: '/404/' });
+
+    expect(tags.find((tag) => tag.kind === 'link')?.attributes.href).toBe(`${SITE_ORIGIN}/404`);
+    expect(content(tags, 'property', 'og:url')).toBe(`${SITE_ORIGIN}/404`);
+  });
+
   it('resolves the site origin from a URL and a trailing-slash string', () => {
     const fromUrl = buildHeadTags({ site: new URL('https://lunakyte.com/'), pathname: '/' });
     const fromString = buildHeadTags({ site: 'https://lunakyte.com/', pathname: '/coming-soon' });
@@ -120,6 +127,15 @@ describe('buildHeadTags', () => {
     expect(content(relative, 'property', 'og:image')).toBe(`${SITE_ORIGIN}/og-placeholder.png`);
     expect(content(absolute, 'property', 'og:image')).toBe('https://cdn.example/social.jpg');
     expect(content(absolute, 'name', 'twitter:image')).toBe('https://cdn.example/social.jpg');
+  });
+
+  it('drops credentials from a social image URL', () => {
+    const tags = buildHeadTags({
+      image: 'https://user:secret@cdn.example/social.jpg#x',
+    });
+
+    expect(content(tags, 'property', 'og:image')).toBe('https://cdn.example/social.jpg');
+    expect(content(tags, 'name', 'twitter:image')).toBe('https://cdn.example/social.jpg');
   });
 
   it('falls back when the image URL is not http(s)', () => {
