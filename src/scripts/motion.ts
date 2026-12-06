@@ -4,11 +4,12 @@ import { introScrollProgress } from '../lib/scrollProgress';
 const INTRO_DURATION_MS = 1000;
 
 /**
- * On narrow viewports the wordmark finishes fading at this fraction of the
- * intro travel, before the mission text reaches it. Matches the 28% range
- * in site.css. Desktop keeps the full travel.
+ * Fraction of the intro travel at which the wordmark and scroll cue are
+ * fully gone. Matches the ranges in site.css. Phones meet the mission
+ * sooner because the title sits low; wider screens meet it later.
  */
 const NARROW_COPY_FADE = 0.28;
+const DESKTOP_COPY_FADE = 0.4;
 
 /**
  * Scroll intro and section entrances.
@@ -86,6 +87,7 @@ function driveIntro(stage: HTMLElement, intro: HTMLElement, view: Window): void 
   const cue = intro.querySelector<HTMLElement>('.scroll-cue');
   const moon = intro.querySelector<HTMLElement>('[data-moon]');
   const narrow = view.matchMedia('(max-width: 760px)').matches;
+  const copyFade = narrow ? NARROW_COPY_FADE : DESKTOP_COPY_FADE;
   const animations: Animation[] = [
     intro.animate([{ opacity: 1 }, { opacity: 0 }], {
       duration: INTRO_DURATION_MS,
@@ -102,17 +104,15 @@ function driveIntro(stage: HTMLElement, intro: HTMLElement, view: Window): void 
         easing: 'linear',
       }),
     );
-    if (narrow) {
-      early.push(
-        copy.animate([{ opacity: 1 }, { opacity: 0 }], {
-          duration: INTRO_DURATION_MS,
-          fill: 'both',
-          easing: 'linear',
-        }),
-      );
-    }
+    early.push(
+      copy.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: INTRO_DURATION_MS,
+        fill: 'both',
+        easing: 'linear',
+      }),
+    );
   }
-  if (cue && narrow) {
+  if (cue) {
     early.push(
       cue.animate([{ opacity: 1 }, { opacity: 0 }], {
         duration: INTRO_DURATION_MS,
@@ -137,7 +137,7 @@ function driveIntro(stage: HTMLElement, intro: HTMLElement, view: Window): void 
     const progress = introScrollProgress(rect.top, stage.offsetHeight, view.innerHeight);
     const time = progress * INTRO_DURATION_MS;
     for (const animation of animations) animation.currentTime = time;
-    const earlyTime = Math.min(progress / NARROW_COPY_FADE, 1) * INTRO_DURATION_MS;
+    const earlyTime = Math.min(progress / copyFade, 1) * INTRO_DURATION_MS;
     for (const animation of early) animation.currentTime = earlyTime;
   };
 
