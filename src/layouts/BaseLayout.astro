@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import '../styles/site.css';
+import cormorant500 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2';
+import inter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2';
+import { buildHeadTags } from '../lib/pageMeta';
+
+interface Props {
+  /** Page-specific title. Omitted or blank titles use the site name alone. */
+  title?: string;
+  /** When true, `title` is the document title and is not suffixed with the site name. */
+  exactTitle?: boolean;
+  /** Document description. Blank values use the site description. */
+  description?: string;
+  /** Open Graph type. Defaults to website. */
+  type?: string;
+  /** Social image path or absolute URL. Defaults to the 1200×630 night-sky image. */
+  image?: string;
+  /** Alt text for the social image. Defaults to the document title. */
+  imageAlt?: string;
+}
+
+const { title, exactTitle, description, type, image, imageAlt } = Astro.props;
+const tags = buildHeadTags({
+  title,
+  exactTitle,
+  description,
+  type,
+  image,
+  imageAlt,
+  site: Astro.site,
+  pathname: Astro.url.pathname,
+});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      href={cormorant500}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link rel="preload" href={inter400} as="font" type="font/woff2" crossorigin="anonymous" />
+    <slot name="head" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="generator" content={Astro.generator} />
+    {
+      tags.map((tag) => {
+        if (tag.kind === 'title') {
+          return <title>{tag.text}</title>;
+        }
+        if (tag.kind === 'link') {
+          return <link {...tag.attributes} />;
+        }
+        return <meta {...tag.attributes} />;
+      })
+    }
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <slot />
+    <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "df5a0d6d8f214fc7952f31147d1ac594"}'></script>
+  </body>
+</html>
