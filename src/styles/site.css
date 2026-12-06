@@ -108,7 +108,8 @@
 
 .mission {
   position: relative;
-  z-index: 1;
+  /* Above the sticky intro so the quote never composites on the wordmark. */
+  z-index: 3;
   /*
    * Pull the mission up under the sticky intro by the travel distance.
    * The variable is set on :root (an ancestor of both this section and
@@ -381,10 +382,10 @@
 }
 
 /*
- * On a phone the wordmark sits in the lower third. The mission rises through
- * that spot while the full-viewport fade is still around half. Finish the
- * wordmark and scroll cue before the mission text arrives. The sky and moon
- * keep the slower fade. Desktop is unchanged.
+ * Finish the wordmark and scroll cue before the mission text reaches them.
+ * Phones anchor the title low, so that fade is shorter. On wider screens the
+ * title is centered and meets the rising text later. The sky and moon keep
+ * the full-viewport fade, so the mission still rises under the intro.
  */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
@@ -393,6 +394,15 @@
       animation: intro-fade-out linear both;
       animation-timeline: --intro;
       animation-range: contain 0% contain 28%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-width: 761px) {
+    .intro-copy,
+    .scroll-cue {
+      animation: intro-fade-out linear both;
+      animation-timeline: --intro;
+      animation-range: contain 0% contain 40%;
     }
   }
 }
@@ -464,11 +474,6 @@
     right: -9vw;
     top: 4%;
     transform: none;
-  }
-
-  /* Opaque mission covers anything still fading, so title and quote do not mix. */
-  .mission {
-    z-index: 3;
   }
 
   .intro-copy {
