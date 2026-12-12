@@ -10,7 +10,7 @@ Static Astro site (`output: 'static'`) published from `dist/` on Cloudflare Page
 
 1. Intro. Wordmark, tagline, night sky, moon and kite, stars.
 2. Mission, then How we work (three cards).
-3. Team. Irving Decarlo and eight AI agents, each agent labeled "AI agent". Iris's role is Visual Design. Lyra is Audio Design. The roster change is in [the team roster decision](../history/2026-12-12-team-roster.md).
+3. Team. Irving Decarlo and eight AI agents, each agent labeled "AI agent". Quill's role is Research. Iris's role is Visual Design. Lyra is Audio Design. The roster change is in [the team roster decision](../history/2026-12-12-team-roster.md). The research agent's name is in [the Quill decision](../history/2026-12-12-research-agent-quill.md).
 
 Copy, the roster, and the motion rules are in [the site-build decision](../history/2026-12-05-site-build.md). Iris's tokens live in `src/styles/tokens.css`.
 

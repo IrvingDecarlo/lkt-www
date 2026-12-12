@@ -12,7 +12,7 @@ describe('team', () => {
       ['Irving Decarlo', 'Founder'],
       ['Wren', 'Chief of Staff'],
       ['Lumi', 'Personal Assistant'],
-      ['Scout', 'Research'],
+      ['Quill', 'Research'],
       ['Kit', 'Development'],
       ['Ridge', 'Infrastructure'],
       ['Iris', 'Visual Design'],
