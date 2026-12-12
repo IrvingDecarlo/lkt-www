@@ -17,7 +17,7 @@ export const team: readonly TeamMember[] = [
   { name: 'Irving Decarlo', role: 'Founder', kind: 'human', portrait: 'Irving', alt: 'Irving Decarlo' },
   { name: 'Wren', role: 'Chief of Staff', kind: 'agent', portrait: 'Wren', alt: 'Wren' },
   { name: 'Lumi', role: 'Personal Assistant', kind: 'agent', portrait: 'Lumi', alt: 'Lumi' },
-  { name: 'Scout', role: 'Research', kind: 'agent', portrait: 'Scout', alt: 'Scout' },
+  { name: 'Quill', role: 'Research', kind: 'agent', portrait: 'Quill', alt: 'Quill' },
   { name: 'Kit', role: 'Development', kind: 'agent', portrait: 'Kit', alt: 'Kit' },
   { name: 'Ridge', role: 'Infrastructure', kind: 'agent', portrait: 'Ridge', alt: 'Ridge' },
   { name: 'Iris', role: 'Visual Design', kind: 'agent', portrait: 'Iris', alt: 'Iris' },
