@@ -15,14 +15,15 @@ describe('team', () => {
       ['Scout', 'Research'],
       ['Kit', 'Development'],
       ['Ridge', 'Infrastructure'],
-      ['Iris', 'Art & Design'],
+      ['Iris', 'Visual Design'],
       ['Skye', 'Communications'],
+      ['Lyra', 'Audio Design'],
     ]);
   });
 
   it('labels every agent "AI agent" and does not label the founder as one', () => {
     const agents = team.filter((member) => member.kind === 'agent');
-    expect(agents).toHaveLength(7);
+    expect(agents).toHaveLength(8);
     for (const member of agents) {
       expect(labelFor(member)).toBe(AI_AGENT_LABEL);
       expect(labelFor(member)).toBe('AI agent');

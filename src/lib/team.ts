@@ -20,8 +20,9 @@ export const team: readonly TeamMember[] = [
   { name: 'Scout', role: 'Research', kind: 'agent', portrait: 'Scout', alt: 'Scout' },
   { name: 'Kit', role: 'Development', kind: 'agent', portrait: 'Kit', alt: 'Kit' },
   { name: 'Ridge', role: 'Infrastructure', kind: 'agent', portrait: 'Ridge', alt: 'Ridge' },
-  { name: 'Iris', role: 'Art & Design', kind: 'agent', portrait: 'Iris', alt: 'Iris' },
+  { name: 'Iris', role: 'Visual Design', kind: 'agent', portrait: 'Iris', alt: 'Iris' },
   { name: 'Skye', role: 'Communications', kind: 'agent', portrait: 'Skye', alt: 'Skye' },
+  { name: 'Lyra', role: 'Audio Design', kind: 'agent', portrait: 'Lyra', alt: 'Lyra' },
 ];
 
 export type PortraitName = (typeof team)[number]['portrait'];
