@@ -198,9 +198,10 @@
   z-index: 1;
 }
 
+/* Nine cards. Three columns fill every row on tablet and desktop. */
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--grid-gap);
   margin-top: 40px;
 }
@@ -499,6 +500,13 @@
 
   .team-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  /* An odd count leaves one card. Center it instead of pinning it left. */
+  .team-grid .member:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc((100% - var(--grid-gap)) / 2);
+    justify-self: center;
   }
 
   .member {
