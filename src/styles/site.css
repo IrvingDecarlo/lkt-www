@@ -1,6 +1,6 @@
 /*
  * Home page and the 404. Layout follows the mockup: a pinned night-sky
- * intro, then mission and team. Motion is transform and opacity only.
+ * intro, then mission, projects, and team. Motion is transform and opacity only.
  */
 
 .stars {
@@ -530,4 +530,121 @@
   .footer-credit {
     flex-direction: column;
   }
+}
+
+/*
+ * Projects. One card stays left-aligned and at most 560px wide. The grid
+ * uses auto-fit so a second card shares the row and a third opens another
+ * column; phone widths still fit one track. The 1fr maximum is what lets
+ * auto-fit count tracks (a 560px maximum would fit only once).
+ *
+ * The screenshot sources are 640 and 1280 wide and the card never draws
+ * them larger than 560 CSS pixels, so they are scaled down, not up.
+ * Pixelated resampling stays off.
+ */
+.project-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.project-tab {
+  appearance: none;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.project-tab[aria-selected='true'] {
+  background: var(--night-700);
+  border-color: var(--halo);
+  color: var(--text);
+  font-weight: var(--font-heading-weight-strong);
+}
+
+.projects-grid {
+  display: grid;
+  justify-content: start;
+  justify-items: start;
+  gap: var(--grid-gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+/*
+ * Both panels share one cell. The hidden panel stays laid out, so the row
+ * stays as tall as the card and the page does not jump. An author display
+ * beats the user-agent `[hidden]` rule; visibility hides it instead.
+ */
+.project-stage {
+  display: grid;
+}
+
+.project-stage > [role='tabpanel'] {
+  grid-area: 1 / 1;
+}
+
+.projects-grid[hidden] {
+  display: grid;
+  visibility: hidden;
+}
+
+.project-card {
+  width: 100%;
+  max-width: 560px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.project-shot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.project-card-body {
+  padding: 24px 28px 28px;
+}
+
+.project-card h3 {
+  font-size: 30px;
+  font-weight: var(--font-heading-weight-strong);
+  line-height: 1.15;
+}
+
+.project-blurb {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.project-card .pill {
+  margin-top: 14px;
+}
+
+.project-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.project-empty[hidden] {
+  display: flex;
+  visibility: hidden;
 }

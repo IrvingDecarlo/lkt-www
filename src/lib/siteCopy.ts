@@ -49,6 +49,22 @@ export const TEAM_HEADING = 'The team';
 export const TEAM_BODY =
   'Lunakyte is one founder working alongside a team of AI agents. The agents run on Grok Bot and write our code with Grok Build. Each one is credited by name and role, and labeled as AI.';
 
+export const PROJECTS_HEADING = 'Projects';
+export const PROJECTS_TAB_GAMES = 'Games';
+export const PROJECTS_TAB_SOFTWARE = 'Software';
+
+/** The tab that is selected when the page loads. */
+export const PROJECTS_DEFAULT_TAB = PROJECTS_TAB_GAMES;
+
+/** Non-breaking space before the dash, so the title does not split into "Men at Arms" / "- Mercenaries". */
+export const PROJECT_TITLE = 'Men at Arms\u00a0- Mercenaries';
+export const PROJECT_BLURB =
+  'A turn-based tactics game about leading a company of mercenaries across grid battlefields.';
+export const PROJECT_TAG = 'In development';
+export const PROJECT_ALT =
+  "Men at Arms gameplay: a Shieldbearer's move and threat range on a grassy battlefield.";
+export const PROJECTS_SOFTWARE_EMPTY = 'Our first software products are on the way.';
+
 export const FOOTER_CREDIT =
   'Built by people and AI, together, with Grok Bot and Grok Build.';
 export const FOOTER_COPYRIGHT = '© 2026 Lunakyte';

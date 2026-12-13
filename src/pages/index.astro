@@ -13,6 +13,8 @@ import ridge from '../assets/team/Ridge.png';
 import iris from '../assets/team/Iris.png';
 import skye from '../assets/team/Skye.png';
 import lyra from '../assets/team/Lyra.png';
+import gameplay640 from '../assets/projects/men-at-arms-640.webp';
+import gameplay1280 from '../assets/projects/men-at-arms-1280.webp';
 import {
   FOOTER_COPYRIGHT,
   FOOTER_CREDIT,
@@ -26,6 +28,14 @@ import {
   MISSION_QUOTE,
   OG_IMAGE_ALT,
   OG_IMAGE_PATH,
+  PROJECT_ALT,
+  PROJECT_BLURB,
+  PROJECT_TAG,
+  PROJECT_TITLE,
+  PROJECTS_HEADING,
+  PROJECTS_SOFTWARE_EMPTY,
+  PROJECTS_TAB_GAMES,
+  PROJECTS_TAB_SOFTWARE,
   TAGLINE,
   TEAM_BODY,
   TEAM_EYEBROW,
@@ -110,6 +120,80 @@ const portraits: Record<PortraitName, ImageMetadata> = {
       </div>
     </section>
 
+    <section
+      id="projects"
+      class="panel projects"
+      aria-labelledby="projects-heading"
+      data-project-tabs
+    >
+      <div class="wrap">
+        <h2 id="projects-heading" data-reveal>{PROJECTS_HEADING}</h2>
+        <div class="project-tabs" role="tablist" aria-label="Project categories">
+          <button
+            class="project-tab"
+            type="button"
+            id="projects-tab-games"
+            role="tab"
+            aria-selected="true"
+            aria-controls="projects-panel-games"
+            tabindex="0"
+          >
+            {PROJECTS_TAB_GAMES}
+          </button>
+          <button
+            class="project-tab"
+            type="button"
+            id="projects-tab-software"
+            role="tab"
+            aria-selected="false"
+            aria-controls="projects-panel-software"
+            tabindex="-1"
+          >
+            {PROJECTS_TAB_SOFTWARE}
+          </button>
+        </div>
+        <div class="project-stage">
+          <div
+            class="projects-grid"
+            id="projects-panel-games"
+            role="tabpanel"
+            aria-labelledby="projects-tab-games"
+            tabindex="0"
+          >
+            <article class="project-card" data-reveal>
+              <img
+                class="project-shot"
+                src={gameplay1280.src}
+                srcset={`${gameplay640.src} 640w, ${gameplay1280.src} 1280w`}
+                sizes="(max-width: 760px) calc(100vw - 48px), 560px"
+                width={gameplay1280.width}
+                height={gameplay1280.height}
+                alt={PROJECT_ALT}
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="project-card-body">
+                <h3>{PROJECT_TITLE}</h3>
+                <p class="project-blurb">{PROJECT_BLURB}</p>
+                <p class="pill">{PROJECT_TAG}</p>
+              </div>
+            </article>
+          </div>
+          <p
+            class="project-empty"
+            id="projects-panel-software"
+            role="tabpanel"
+            aria-labelledby="projects-tab-software"
+            tabindex="0"
+            hidden
+            aria-hidden="true"
+          >
+            {PROJECTS_SOFTWARE_EMPTY}
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="panel team-section" aria-labelledby="team-heading">
       <div class="stars" aria-hidden="true"></div>
       <div class="wrap">
@@ -159,7 +243,9 @@ const portraits: Record<PortraitName, ImageMetadata> = {
   </footer>
   <script>
     import { initMotion } from '../scripts/motion';
+    import { initProjectTabs } from '../scripts/projectTabs';
 
     initMotion();
+    initProjectTabs();
   </script>
 </BaseLayout>
