@@ -56,7 +56,8 @@ export const PROJECTS_TAB_SOFTWARE = 'Software';
 /** The tab that is selected when the page loads. */
 export const PROJECTS_DEFAULT_TAB = PROJECTS_TAB_GAMES;
 
-export const PROJECT_TITLE = 'Men at Arms - Mercenaries';
+/** Non-breaking space before the dash, so the title does not split into "Men at Arms" / "- Mercenaries". */
+export const PROJECT_TITLE = 'Men at Arms\u00a0- Mercenaries';
 export const PROJECT_BLURB =
   'A turn-based tactics game about leading a company of mercenaries across grid battlefields.';
 export const PROJECT_TAG = 'In development';

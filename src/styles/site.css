@@ -579,9 +579,22 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
 
-/* Author `display` beats the user-agent `[hidden]` rule. */
+/*
+ * Both panels share one cell. The hidden panel stays laid out, so the row
+ * stays as tall as the card and the page does not jump. An author display
+ * beats the user-agent `[hidden]` rule; visibility hides it instead.
+ */
+.project-stage {
+  display: grid;
+}
+
+.project-stage > [role='tabpanel'] {
+  grid-area: 1 / 1;
+}
+
 .projects-grid[hidden] {
-  display: none;
+  display: grid;
+  visibility: hidden;
 }
 
 .project-card {
@@ -623,8 +636,15 @@
 }
 
 .project-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin: 0;
-  padding: 8px 0 0;
   color: var(--text-muted);
   text-align: center;
+}
+
+.project-empty[hidden] {
+  display: flex;
+  visibility: hidden;
 }

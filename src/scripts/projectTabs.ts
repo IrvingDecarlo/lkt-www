@@ -47,6 +47,8 @@ export function initProjectTabs(doc: Document = document): void {
       const panel = panelFor(tab);
       if (!panel) return;
       panel.hidden = !selected;
+      if (selected) panel.removeAttribute('aria-hidden');
+      else panel.setAttribute('aria-hidden', 'true');
       if (!selected) return;
       panel.classList.add('is-in');
       panel.querySelectorAll('[data-reveal]').forEach((node) => {

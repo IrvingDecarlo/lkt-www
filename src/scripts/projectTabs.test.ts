@@ -56,6 +56,8 @@ describe('initProjectTabs', () => {
     expect(software.getAttribute('aria-selected')).toBe('true');
     expect(gamesPanel.hidden).toBe(true);
     expect(softwarePanel.hidden).toBe(false);
+    expect(gamesPanel.getAttribute('aria-hidden')).toBe('true');
+    expect(softwarePanel.hasAttribute('aria-hidden')).toBe(false);
     expect(softwarePanel.classList.contains('is-in')).toBe(true);
 
     games.click();
@@ -63,6 +65,8 @@ describe('initProjectTabs', () => {
     expect(software.getAttribute('aria-selected')).toBe('false');
     expect(gamesPanel.hidden).toBe(false);
     expect(softwarePanel.hidden).toBe(true);
+    expect(gamesPanel.hasAttribute('aria-hidden')).toBe(false);
+    expect(softwarePanel.getAttribute('aria-hidden')).toBe('true');
     expect(gamesPanel.classList.contains('is-in')).toBe(true);
     expect(gamesPanel.querySelector('[data-reveal]')?.classList.contains('is-in')).toBe(true);
   });
