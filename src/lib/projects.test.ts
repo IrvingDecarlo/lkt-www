@@ -55,7 +55,8 @@ describe('projects copy', () => {
     expect(PROJECTS_TAB_GAMES).toBe('Games');
     expect(PROJECTS_TAB_SOFTWARE).toBe('Software');
     expect(PROJECTS_DEFAULT_TAB).toBe('Games');
-    expect(PROJECT_TITLE).toBe('Men at Arms - Mercenaries');
+    expect(PROJECT_TITLE).toBe('Men at Arms\u00a0- Mercenaries');
+    expect(PROJECT_TITLE.replace('\u00a0', ' ')).toBe('Men at Arms - Mercenaries');
     expect(PROJECT_BLURB).toBe(
       'A turn-based tactics game about leading a company of mercenaries across grid battlefields.',
     );
