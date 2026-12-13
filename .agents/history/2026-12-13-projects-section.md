@@ -10,7 +10,7 @@ The home page went from How we work straight to the team. WEB-1 asks for Games a
 
 ## Decision
 
-A `#projects` section sits after How we work and before the team. Games is selected in the markup. Its card reuses the night panel (`--night-700`), the violet border (`--halo`), the heading face, and the status pill. The screenshot is two committed WebPs, 1280×720 and 640×360, in `src/assets/projects/`. The debug text stays in frame. The card is at most 560px wide; the grid already wraps further cards into two or three columns. Software is one centred line and no card. The page has no nav, so there is no new link.
+A `#projects` section sits after How we work and before the team. Games is selected in the markup. Its card reuses the team-card surface (`--card` and `--line`), the heading face, and the status pill. The screenshot is two committed WebPs, 1280×720 and 640×360, in `src/assets/projects/`. The debug text stays in frame. The card is at most 560px wide; the grid already wraps further cards into two or three columns. Software is one centred line and no card. The page has no nav, so there is no new link.
 
 ## Consequences
 

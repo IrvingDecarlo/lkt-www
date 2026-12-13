@@ -94,6 +94,15 @@ describe('projects section', () => {
     expect(section).toContain('{PROJECT_TAG}');
     expect(section).toContain('{PROJECTS_SOFTWARE_EMPTY}');
     expect(section).not.toMatch(/<a[\s>]/);
+    expect(section).toContain('id="projects-heading" data-reveal');
+    expect(section).toContain('class="project-card" data-reveal');
+    const tablist = section.slice(section.indexOf('role="tablist"'), section.indexOf('>', section.indexOf('role="tablist"')));
+    const grid = section.slice(
+      section.indexOf('class="projects-grid"'),
+      section.indexOf('>', section.indexOf('class="projects-grid"')),
+    );
+    expect(tablist).not.toContain('data-reveal');
+    expect(grid).not.toContain('data-reveal');
   });
 
   it('serves the 640 and 1280 screenshots with size, srcset, and lazy loading', () => {

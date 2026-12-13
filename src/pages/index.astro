@@ -128,7 +128,7 @@ const portraits: Record<PortraitName, ImageMetadata> = {
     >
       <div class="wrap">
         <h2 id="projects-heading" data-reveal>{PROJECTS_HEADING}</h2>
-        <div class="project-tabs" role="tablist" aria-label="Project categories" data-reveal>
+        <div class="project-tabs" role="tablist" aria-label="Project categories">
           <button
             class="project-tab"
             type="button"
@@ -158,9 +158,8 @@ const portraits: Record<PortraitName, ImageMetadata> = {
           role="tabpanel"
           aria-labelledby="projects-tab-games"
           tabindex="0"
-          data-reveal
         >
-          <article class="project-card">
+          <article class="project-card" data-reveal>
             <img
               class="project-shot"
               src={gameplay1280.src}

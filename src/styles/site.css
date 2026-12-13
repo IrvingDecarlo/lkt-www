@@ -565,8 +565,10 @@
 }
 
 .project-tab[aria-selected='true'] {
-  color: var(--halo);
-  border-bottom-color: var(--halo);
+  background: var(--night-700);
+  border-color: var(--halo);
+  color: var(--text);
+  font-weight: var(--font-heading-weight-strong);
 }
 
 .projects-grid {
@@ -587,8 +589,8 @@
   max-width: 560px;
   margin: 0;
   overflow: hidden;
-  background: var(--night-700);
-  border: 1px solid var(--halo);
+  background: var(--card);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 

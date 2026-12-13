@@ -3,8 +3,12 @@
  *
  * Games starts selected in the markup and Software stays hidden, so the
  * card is still there if this file never runs. Left, Right, Home, and End
- * move the selected tab. The script only toggles attributes and `hidden`.
+ * move the selected tab. The script toggles attributes, `hidden`, and `is-in`.
  * It does not write a style attribute: style-src is 'self' only.
+ *
+ * A panel that was `display: none` never intersects, so a reveal target
+ * inside it would stay at opacity 0. Showing a panel marks that panel
+ * and its reveal targets as in.
  */
 
 /**
@@ -41,7 +45,13 @@ export function initProjectTabs(doc: Document = document): void {
       tab.setAttribute('aria-selected', selected ? 'true' : 'false');
       tab.tabIndex = selected ? 0 : -1;
       const panel = panelFor(tab);
-      if (panel) panel.hidden = !selected;
+      if (!panel) return;
+      panel.hidden = !selected;
+      if (!selected) return;
+      panel.classList.add('is-in');
+      panel.querySelectorAll('[data-reveal]').forEach((node) => {
+        node.classList.add('is-in');
+      });
     });
   };
 
